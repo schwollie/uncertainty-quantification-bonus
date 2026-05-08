@@ -69,7 +69,7 @@ def run_control_variates(
 def run_importance_sampling(
     Ns: tuple[int, ...], seed: int = 42
 ):
-    # TODO: run the importance sampling method and return the absolute
+    # run the importance sampling method and return the absolute
     # errors of the resulting estimations.
     # ====================================================================
     p = cp.Uniform(0.0, 1.0)
@@ -94,13 +94,13 @@ def run_importance_sampling(
 
 
 if __name__ == "__main__":
-    # TODO: define the parameters of the simulation.
+    # define the parameters of the simulation.
     # ====================================================================
     Ns = (10, 100, 1000, 10000)
     seed = 42
     # ====================================================================
 
-    # TODO: run all the methods.
+    # run all the methods.
     # ====================================================================
     mc_errors = run_monte_carlo(Ns, seed=seed)
     cv_h1_errors, cv_h2_errors, cv_h3_errors = run_control_variates(
@@ -120,7 +120,7 @@ if __name__ == "__main__":
     print(f"Importance Beta(0.5,0.5):   {is_beta_05_errors}")
     # ====================================================================
 
-    # TODO: plot the results on the log-log scale.
+    # plot the results on the log-log scale.
     # ====================================================================
     plt.figure(figsize=(9, 6))
     plt.loglog(Ns, mc_errors, marker="o", label="MC")
